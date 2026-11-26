@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>ECOFRACTAL | Laboratorio de Diseño Arquitectónico Fractal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">E<span>F</span></div><div><b>ECOFRACTAL</b><small>LABORATORIO DE DISEÑO</small></div></div>
+    <div class="project-chip"><span class="dot"></span><div><small>PROYECTO ACTIVO</small><b id="projectNameSide">Refugio BioSombra</b></div></div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-page="inicio"><span>⌂</span> Inicio</button>
+      <button class="nav-item" data-page="proyectos"><span>▦</span> Mis proyectos</button>
+      <div class="nav-label">DISEÑO</div>
+      <button class="nav-item" data-page="disenador"><span>◇</span> Diseñador 3D</button>
+      <button class="nav-item" data-page="fractales"><span>✳</span> Generador de fractales</button>
+      <div class="nav-label">SIMULACIÓN</div>
+      <button class="nav-item" data-page="solar"><span>☼</span> Simulador solar</button>
+      <button class="nav-item" data-page="ventilacion"><span>≋</span> Ventilación</button>
+      <button class="nav-item" data-page="confort"><span>◉</span> Confort ambiental</button>
+      <div class="nav-label">EVALUACIÓN</div>
+      <button class="nav-item" data-page="comparador"><span>⇄</span> Comparador</button>
+      <button class="nav-item" data-page="optimizador"><span>✧</span> Optimizador</button>
+      <button class="nav-item" data-page="laboratorio"><span>∑</span> Laboratorio matemático</button>
+      <button class="nav-item" data-page="informes"><span>▤</span> Informes</button>
+    </nav>
+    <div class="sidebar-foot"><div class="avatar">EF</div><div><b>Modo laboratorio</b><small>Versión conceptual 1.0</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn">☰</button>
+      <div><div class="eyebrow" id="crumb">ESPACIO DE TRABAJO</div><h1 id="pageTitle">Diseña con patrones de la naturaleza</h1></div>
+      <div class="top-actions"><span class="saved-state" id="saveState">● Cambios locales</span><button class="btn btn-outline" id="saveBtn">Guardar proyecto</button><button class="btn btn-primary" id="reportTop">Exportar informe ↗</button></div>
+    </header>
+
+    <section class="page active" id="page-inicio">
+      <div class="hero">
+        <div class="hero-copy"><span class="pill">GEOMETRÍA + ARQUITECTURA SOSTENIBLE</span><h2>Diseña estructuras<br><em>inspiradas en la naturaleza.</em></h2><p>Explora cubiertas fractales, paneles perforados y soportes ramificados. Observa sus sombras y estudia su ventilación antes de convertir tus ideas en un proyecto.</p><div class="hero-actions"><button class="btn btn-light" data-goto="disenador">Comenzar a diseñar <b>→</b></button><button class="btn btn-ghost" data-goto="laboratorio">Explorar laboratorio</button></div><div class="hero-note"><span>✦</span> Proyecto de ejemplo precargado · editable</div></div>
+        <div class="hero-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-core">E<br><small>F</small></div><div class="art-caption">GEOMETRÍA<br>QUE RESPIRA</div><div class="art-stat"><b>03</b><small>FRACTALES<br>COMBINABLES</small></div></div>
+      </div>
+      <div class="section-head"><div><span class="eyebrow">TU ESPACIO CREATIVO</span><h2>Un laboratorio para experimentar</h2></div><button class="text-btn" data-goto="proyectos">Ver proyectos →</button></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon green">◇</div><h3>Diseño tridimensional</h3><p>Modifica dimensiones, cubierta, soportes y materiales en una escena 3D interactiva.</p><button data-goto="disenador">Abrir diseñador ↗</button></article>
+        <article class="feature-card"><div class="feature-icon yellow">✳</div><h3>Generación fractal</h3><p>Construye una cubierta Koch, paneles Sierpinski y columnas de árbol fractal.</p><button data-goto="fractales">Crear geometrías ↗</button></article>
+        <article class="feature-card"><div class="feature-icon blue">☼</div><h3>Simulaciones ambientales</h3><p>Estudia sombras solares y estima el paso del aire mediante modelos simplificados.</p><button data-goto="solar">Simular entorno ↗</button></article>
+      </div>
+      <div class="notice"><b>ⓘ Alcance del laboratorio</b><span>Las simulaciones son aproximaciones didácticas. No sustituyen el cálculo estructural, el análisis térmico ni una simulación CFD profesional.</span></div>
+    </section>
+
+    <section class="page" id="page-proyectos">
+      <div class="page-intro"><div><span class="eyebrow">BIBLIOTECA LOCAL</span><h2>Mis proyectos</h2><p>Crea, guarda y recupera tus propuestas en este navegador.</p></div><button class="btn btn-primary" id="newProject">＋ Nuevo proyecto</button></div>
+      <div class="project-grid" id="projectList"></div>
+      <div class="notice"><b>Guardado en este dispositivo</b><span>Los proyectos se almacenan en el navegador mediante almacenamiento local. Para trasladarlos a otra computadora, exporta el archivo JSON desde el proyecto.</span></div>
+    </section>
+
+    <section class="page" id="page-disenador">
+      <div class="page-intro"><div><span class="eyebrow">MODELO COMPARTIDO</span><h2>Diseñador arquitectónico 3D</h2><p>Selecciona una pieza y modifica sus parámetros. La escena se reconstruye con tus cambios.</p></div><div class="inline-actions"><button class="btn btn-outline" id="resetModel">Restablecer</button><button class="btn btn-primary" id="snapshotBtn">Capturar vista</button></div></div>
+      <div class="workspace">
+        <div class="viewer-card"><div class="viewer-toolbar"><div><b>Vista de modelo</b><small id="viewMode">Perspectiva · órbita libre</small></div><div class="view-buttons"><button class="active" data-view="perspective">3D</button><button data-view="top">Superior</button><button data-view="front">Frontal</button><button data-view="side">Lateral</button></div></div><div id="threeCanvas" class="three-canvas"><div class="loading">Preparando modelo 3D…</div></div><div class="viewer-legend"><span><i class="legend-roof"></i> Cubierta Koch</span><span><i class="legend-panel"></i> Paneles Sierpinski</span><span><i class="legend-support"></i> Soportes ramificados</span></div></div>
+        <div class="control-card"><div class="card-title"><div><span class="eyebrow">PARÁMETROS</span><h3>Configuración</h3></div><span class="live-dot">EN VIVO</span></div>
+          <label>Nombre del proyecto<input id="projectName" value="Refugio BioSombra"></label>
+          <div class="control-section"><b>Dimensiones generales</b><div class="two-fields"><label>Largo (m)<input type="number" id="length" min="2" max="20" step=".5" value="6"></label><label>Ancho (m)<input type="number" id="width" min="2" max="20" step=".5" value="4"></label></div><div class="two-fields"><label>Altura (m)<input type="number" id="height" min="2" max="8" step=".2" value="3.2"></label><label>Soportes<input type="number" id="supports" min="2" max="12" step="1" value="4"></label></div></div>
+          <div class="control-section"><b>Geometría fractal</b><label>Iteraciones Koch <output id="kochOut">2</output><input type="range" id="koch" min="0" max="3" value="2"></label><label>Iteraciones Sierpinski <output id="sierOut">2</output><input type="range" id="sier" min="0" max="4" value="2"></label><label>Niveles de árbol <output id="treeOut">3</output><input type="range" id="tree" min="1" max="5" value="3"></label></div>
+          <div class="control-section"><b>Acabados</b><label>Material<select id="material"><option value="wood">Madera laminada</option><option value="bamboo">Bambú</option><option value="steel">Acero pintado</option></select></label><label>Orientación<input type="range" id="orientation" min="0" max="359" value="0"><output id="orientationOut">0°</output></label></div>
+          <button class="btn btn-primary full" id="applyDesign">Actualizar estructura 3D</button>
+        </div>
+      </div>
+      <div class="metrics-row" id="designMetrics"></div>
+    </section>
+
+    <section class="page" id="page-fractales">
+      <div class="page-intro"><div><span class="eyebrow">GENERADORES GEOMÉTRICOS</span><h2>Generador de fractales</h2><p>Construye cada patrón y observa cómo cambia su geometría.</p></div><button class="btn btn-primary" id="combineBtn">Generar estructura fractal ↗</button></div>
+      <div class="fractal-tabs"><button class="active" data-fractal="koch">01 · Curva de Koch</button><button data-fractal="sier">02 · Sierpinski</button><button data-fractal="tree">03 · Árbol fractal</button></div>
+      <div class="fractal-layout"><div class="fractal-visual"><div class="visual-top"><b id="fractalName">Cubierta · Curva de Koch</b><span class="pill">VISTA MATEMÁTICA</span></div><canvas id="fractalCanvas" width="800" height="520"></canvas><div class="visual-foot" id="fractalFormula">D = log(4) / log(3) ≈ 1.262</div></div>
+        <div class="control-card fractal-controls"><span class="eyebrow">PARÁMETROS</span><h3 id="fractalTitle">Curva de Koch</h3><label>Iteraciones <output id="fractalIterOut">2</output><input type="range" id="fractalIter" min="0" max="4" value="2"></label><label>Tamaño inicial (m)<input type="range" id="fractalSize" min="2" max="12" value="6"><output id="fractalSizeOut">6 m</output></label><div class="stats-list" id="fractalStats"></div><p class="small-muted" id="fractalDescription"></p></div></div>
+    </section>
+
+    <section class="page" id="page-solar">
+      <div class="page-intro"><div><span class="eyebrow">ANÁLISIS DE ASOLEAMIENTO</span><h2>Simulador solar y de sombras</h2><p>La posición solar modifica la iluminación y la sombra proyectada en el modelo.</p></div><span class="pill">MODELO SOLAR SIMPLIFICADO</span></div>
+      <div class="simulation-grid"><div class="viewer-card"><div class="viewer-toolbar"><div><b>Escena solar 3D</b><small>La dirección de la luz responde a la hora seleccionada</small></div><button class="btn btn-outline" id="playSun">▶ Recorrer día</button></div><div id="solarCanvas" class="three-canvas solar-view"></div><div class="sun-controls"><label>Hora del día <output id="hourOut">12:00</output><input type="range" id="solarHour" min="6" max="18" step=".25" value="12"></label><label>Latitud<input type="number" id="latitude" value="-12.05" step=".01"></label><label>Fecha<input type="date" id="solarDate" value="2026-11-25"></label></div></div>
+        <div class="control-card"><span class="eyebrow">RESULTADOS</span><h3>Protección solar</h3><div class="big-metric"><strong id="shadePercent">—</strong><span>% de sombra estimada</span></div><div class="progress"><i id="shadeBar"></i></div><div class="stats-list"><div><span>Superficie evaluada</span><b id="evalArea">24.0 m²</b></div><div><span>Superficie protegida</span><b id="protectedArea">—</b></div><div><span>Superficie expuesta</span><b id="exposedArea">—</b></div><div><span>Elevación solar aprox.</span><b id="sunElevation">—</b></div><div><span>Longitud sombra guía</span><b id="shadowLength">—</b></div></div><div class="notice compact"><b>Interpretación</b><span id="solarInterpretation">Ajusta la hora para observar los cambios.</span></div></div></div>
+      <div class="card simple-card"><h3>Comparación horaria</h3><div class="comparison-bars" id="hourBars"></div></div>
+    </section>
+
+    <section class="page" id="page-ventilacion">
+      <div class="page-intro"><div><span class="eyebrow">FLUJO A TRAVÉS DE ABERTURAS</span><h2>Simulador de ventilación</h2><p>Compara el área abierta de los paneles y estima el caudal a través de ellos.</p></div><span class="pill">ESTIMACIÓN SIMPLIFICADA</span></div>
+      <div class="simulation-grid"><div class="air-card"><div class="air-scene"><div class="air-roof"></div><div class="air-panel"><span></span><span></span><span></span><span></span><span></span></div><div class="air-arrows"><i>➜</i><i>➜</i><i>➜</i><i>➜</i></div><div class="air-ground"></div></div><div class="air-caption"><b>Flujo conceptual a través del panel</b><span>Las flechas representan dirección, no un campo CFD.</span></div></div>
+        <div class="control-card"><span class="eyebrow">CONDICIONES DE VIENTO</span><h3>Parámetros de entrada</h3><label>Velocidad del viento <output id="windOut">3.0 m/s</output><input type="range" id="windSpeed" min="0" max="15" step=".5" value="3"></label><label>Área efectiva de abertura <output id="openOut">5.8 m²</output><input type="range" id="openArea" min="0" max="20" step=".2" value="5.8"></label><label>Coeficiente de descarga Cd<input type="number" id="cd" min=".1" max="1" step=".05" value="0.62"></label><label>Diferencia de presión ΔCp<input type="number" id="dcp" min=".1" max="2" step=".1" value="0.8"></label><div class="big-metric"><strong id="flowResult">—</strong><span>m³/s · caudal estimado</span></div><div class="stats-list"><div><span>Presión dinámica estimada</span><b id="pressureResult">—</b></div><div><span>Porosidad Sierpinski</span><b id="porosityResult">—</b></div><div><span>Tipo de modelo</span><b>Orificio simplificado</b></div></div></div></div>
+      <div class="notice"><b>Modelo utilizado</b><span>Q = Cd × A × √(2ΔP/ρ), con ΔP = 0.5 × ρ × v² × ΔCp y ρ = 1.225 kg/m³. Estima el flujo a través de una abertura; no resuelve el viento alrededor de la estructura.</span></div>
+    </section>
+
+    <section class="page" id="page-confort">
+      <div class="page-intro"><div><span class="eyebrow">ESCENARIO AMBIENTAL</span><h2>Confort ambiental</h2><p>Combina resultados geométricos con condiciones ambientales que tú introduces.</p></div></div>
+      <div class="comfort-grid"><div class="control-card"><span class="eyebrow">DATOS DE ENTRADA</span><h3>Condiciones del entorno</h3><label>Temperatura del aire (°C)<input type="number" id="airTemp" value="29" min="-10" max="55"></label><label>Humedad relativa (%)<input type="number" id="humidity" value="65" min="0" max="100"></label><label>Velocidad del viento (m/s)<input type="number" id="comfortWind" value="3" min="0" max="20" step=".1"></label><label>Radiación solar de escenario (W/m²)<input type="number" id="radiation" value="650" min="0" max="1200" step="10"></label><button class="btn btn-primary full" id="calcComfort">Actualizar indicadores</button></div><div class="comfort-results"><div class="metric-card"><small>SOMBRA ESTIMADA</small><b id="comfortShade">—</b><span>del área evaluada</span></div><div class="metric-card"><small>CAUDAL ESTIMADO</small><b id="comfortFlow">—</b><span>m³/s a través de aberturas</span></div><div class="metric-card"><small>TEMPERATURA DEL AIRE</small><b id="comfortTemp">29 °C</b><span>dato introducido por el usuario</span></div><div class="metric-card"><small>HUMEDAD RELATIVA</small><b id="comfortHumidity">65%</b><span>dato introducido por el usuario</span></div><div class="notice"><b>Lectura responsable</b><span>La sombra reduce la exposición directa a la radiación, pero no implica una reducción automática de la temperatura del aire. No se calcula temperatura superficial ni sensación térmica en esta versión.</span></div></div></div>
+    </section>
+
+    <section class="page" id="page-comparador">
+      <div class="page-intro"><div><span class="eyebrow">EVALUACIÓN DE ALTERNATIVAS</span><h2>Comparador de diseños</h2><p>Contrasta tres configuraciones bajo los mismos parámetros ambientales.</p></div><button class="btn btn-primary" id="refreshCompare">Actualizar comparación</button></div>
+      <div class="compare-grid" id="compareGrid"></div>
+      <div class="card simple-card"><h3>Indicadores comparativos</h3><div id="compareBars"></div></div>
+      <div class="notice"><b>Sin ganador automático</b><span>La alternativa más adecuada depende de tus prioridades, condiciones del lugar y validaciones técnicas posteriores.</span></div>
+    </section>
+
+    <section class="page" id="page-optimizador">
+      <div class="page-intro"><div><span class="eyebrow">EXPLORACIÓN DE ALTERNATIVAS</span><h2>Optimizador de diseño</h2><p>Explora combinaciones discretas de parámetros y revisa sus indicadores estimados.</p></div></div>
+      <div class="optimizer-layout"><div class="control-card"><span class="eyebrow">TUS PRIORIDADES</span><h3>Objetivos de diseño</h3><label>Prioridad de sombra <output id="wShadeOut">50%</output><input type="range" id="wShade" min="0" max="100" value="50"></label><label>Prioridad de ventilación <output id="wAirOut">30%</output><input type="range" id="wAir" min="0" max="100" value="30"></label><label>Prioridad de ahorro de material <output id="wMatOut">20%</output><input type="range" id="wMat" min="0" max="100" value="20"></label><button class="btn btn-primary full" id="runOptimizer">Explorar alternativas</button><p class="small-muted">Se evalúan combinaciones de altura, iteraciones de panel y área abierta con una función de puntuación transparente.</p></div><div class="control-card"><span class="eyebrow">ALTERNATIVAS EVALUADAS</span><h3>Resultados</h3><div id="optimizerResults"><p class="empty-state">Ajusta tus prioridades y ejecuta la exploración para ver propuestas calculadas.</p></div></div></div>
+    </section>
+
+    <section class="page" id="page-laboratorio">
+      <div class="page-intro"><div><span class="eyebrow">MATEMÁTICA APLICADA</span><h2>Laboratorio matemático fractal</h2><p>Experimenta con recursividad, recurrencias y crecimiento geométrico.</p></div></div>
+      <div class="math-grid"><article class="math-card"><span class="math-symbol">K</span><h3>Curva de Koch</h3><div class="equation">D = log(4) / log(3)</div><p>Cada segmento se transforma en cuatro segmentos de un tercio de su longitud.</p><b id="kochMath">Segmentos: 64</b><small>T(n) = 4T(n−1)</small></article><article class="math-card"><span class="math-symbol">△</span><h3>Triángulo de Sierpinski</h3><div class="equation">A(n) = A₀(3/4)ⁿ</div><p>En cada nivel quedan tres triángulos semejantes y se retira el central.</p><b id="sierMath">Triángulos: 9</b><small>T(n) = 3T(n−1)</small></article><article class="math-card"><span class="math-symbol">♧</span><h3>Árbol fractal</h3><div class="equation">N(k) = bᵏ</div><p>Las ramas se replican con un factor de reducción de longitud.</p><b id="treeMath">Ramas: 15</b><small>L(k) = L₀ × rᵏ</small></article></div>
+      <div class="card simple-card"><h3>Árbol de llamadas recursivas · esquema</h3><div id="recursionTree" class="recursion-tree"></div><p class="small-muted">Representación conceptual de la expansión recursiva para visualizar cómo se generan los subproblemas.</p></div>
+    </section>
+
+    <section class="page" id="page-informes">
+      <div class="page-intro"><div><span class="eyebrow">DOCUMENTACIÓN DEL PROYECTO</span><h2>Informes y exportación</h2><p>Genera una ficha imprimible, descarga los parámetros o exporta resultados tabulares.</p></div></div>
+      <div class="export-grid"><article class="export-card"><div class="feature-icon green">▤</div><h3>Informe del proyecto</h3><p>Resumen, dimensiones, fractales, indicadores solares y supuestos del modelo.</p><button class="btn btn-primary full" id="printReport">Generar informe / PDF</button><small>Usa la opción “Guardar como PDF” del navegador.</small></article><article class="export-card"><div class="feature-icon blue">⇩</div><h3>Datos en CSV</h3><p>Exporta parámetros y resultados principales para analizarlos en una hoja de cálculo.</p><button class="btn btn-outline full" id="csvBtn">Descargar CSV</button></article><article class="export-card"><div class="feature-icon yellow">{ }</div><h3>Proyecto JSON</h3><p>Guarda una copia editable del proyecto para trasladarlo a otro navegador.</p><button class="btn btn-outline full" id="jsonBtn">Exportar proyecto</button><label class="file-label">Importar proyecto JSON<input type="file" id="importJson" accept=".json,application/json"></label></article></div>
+      <div class="notice"><b>Contenido del informe</b><span>Nombre, dimensiones, materiales, parámetros fractales, estimación de sombra, caudal de aire, indicadores disponibles y limitaciones. Para añadir vistas 3D, utiliza “Capturar vista” en el diseñador.</span></div>
+    </section>
+
+    <footer class="footer"><span> ECOFRACTAL · Laboratorio de Diseño Arquitectónico Fractal</span><span>Modelo conceptual · No sustituye validación profesional</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
